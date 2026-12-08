@@ -40,15 +40,18 @@ async function HowtoContent({ params }: { params: Params }) {
 
   return (
     <>
-      <nav className="mb-10 text-sm">
-        <Link href={`/#${section.id}`} className="text-muted hover:text-foreground hover:underline">
+      <nav className="mb-10 text-sm text-muted">
+        <Link href={`/#${section.id}`} className="hover:text-foreground">
           {section.title}
         </Link>
       </nav>
       <article className="prose" dangerouslySetInnerHTML={{ __html: howto.contentHtml }} />
-      <p className="mt-16 border-t border-line pt-6 text-sm">
-        <Link href="/" className="text-link underline-offset-4 hover:underline">
-          Tilbake til alle veiledninger
+      <p className="mt-20 border-t border-line pt-8 text-sm">
+        <Link
+          href="/"
+          className="text-link decoration-link/30 decoration-1 underline-offset-4 hover:underline"
+        >
+          ← Tilbake til alle veiledninger
         </Link>
       </p>
     </>
