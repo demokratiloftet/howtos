@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { SITE_NAME } from "@/lib/howtos";
@@ -22,18 +23,28 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nb" className={`${sans.variable} ${serif.variable} h-full`}>
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <header className="border-b border-line">
-          <div className="px-5 py-4 sm:px-8">
-            <Link href="//demokratiloftet.no/" className="inline-flex items-baseline gap-1.5">
-              <span className="font-serif text-lg font-semibold">Demokratiløftet</span>
+          <div className="flex items-center justify-between whitespace-nowrap px-5 py-5 md:grid md:grid-cols-3 md:px-10">
+            <Link
+              href="//demokratiloftet.no/"
+              className="flex items-center gap-3 md:justify-self-start"
+            >
+              <Image src="/logo.svg" alt="" width={40} height={40} priority aria-hidden />
+              <span className="hidden font-serif text-2xl font-semibold tracking-tight sm:inline">
+                Demokratiløftet
+              </span>
             </Link>
-            <Link href="/" className="inline-flex items-baseline gap-1.5">
-              <span className="text-muted">– dokumentasjon</span>
+            <Link
+              href="/"
+              className="font-serif text-lg text-muted transition-colors hover:text-foreground md:justify-self-center"
+            >
+              dokumentasjon
             </Link>
+            <div aria-hidden className="hidden md:block" />
           </div>
         </header>
-        <main className="w-full flex-1 px-5 py-14 sm:px-8 sm:py-20">{children}</main>
+        <main className="w-full flex-1 px-5 py-16 sm:px-10 sm:py-24">{children}</main>
         <footer className="border-t border-line">
           <div className="px-5 py-6 text-sm text-muted sm:px-8">
             Innholdet er lisensiert under{" "}
